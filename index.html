@@ -164,6 +164,23 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:
 .pub-line-title{font-size:14px;color:var(--text-dark);font-weight:400;line-height:1.5;}
 .pub-line-title a{color:var(--accent);font-size:11px;margin-left:10px;font-weight:500;}
 
+/* ── MEDIA GRID ── */
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.media-card{position:relative;overflow:hidden;cursor:pointer;background:var(--navy-mid);aspect-ratio:1/1;}
+.media-card a{display:block;width:100%;height:100%;position:relative;}
+.media-card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease;}
+.media-card:hover .media-card-img{transform:scale(1.05);}
+.media-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,28,60,0.88) 0%,rgba(3,28,60,0.2) 55%,transparent 100%);opacity:0;transition:opacity 0.3s ease;}
+.media-card:hover .media-card-overlay{opacity:1;}
+.media-card-info{position:absolute;bottom:0;left:0;right:0;padding:16px;transform:translateY(8px);opacity:0;transition:all 0.3s ease;}
+.media-card:hover .media-card-info{transform:translateY(0);opacity:1;}
+.media-card-source{font-size:9px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.media-card-title{font-family:var(--font-display);font-size:13px;font-weight:500;color:#f0ebe2;line-height:1.35;}
+.media-card-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.media-card-play svg{width:20px;height:20px;fill:#fff;margin-left:3px;}
+.media-card:hover .media-card-play{background:rgba(91,168,160,0.5);}
+@media(max-width:840px){.media-grid{grid-template-columns:1fr 1fr;gap:10px;}}
+
 /* ── CV ── */
 #cv{background:var(--cream);}
 .cv-grid{display:grid;grid-template-columns:160px 1fr;gap:64px;align-items:start;}
@@ -345,9 +362,9 @@ footer{background:var(--navy);padding:26px 80px;display:flex;justify-content:spa
     <h2 class="section-title">Sharks, <strong>Community</strong> & the ocean</h2>
     <div class="about-grid">
       <div class="about-text">
-        <p>Hola, I'm a multilingual early-career marine researcher from El Salvador, currently based in Portugal. My work sits at the intersection of shark ecology, marine policy, and community well-being — shaped by years of fieldwork across Taiwan, the Azores, and Latin America, and by a conviction that science only matters when it reaches the people who need it most.</p>
-        <p>My most recent project developed a standardized photo-identification methodology for blue sharks in the Mid-Atlantic, a replicable and cost-effective approach to long-term monitoring that bridges fieldwork and conservation practice. Beyond expeditions at sea, I focus on the social dimensions of ocean governance: who benefits, who's left out, and how early-career researchers can lead the next generation of ocean solutions.</p>
-        <p>I work in four languages — Spanish, English, Mandarin Chinese, and Portuguese; more than a credential, it is a worldview: that inclusive science requires meeting people where they are, in the language they think in. Whether on a global stage, at a regional mentorship seminar, or in a national newspaper, the goal is the same — making the ocean accessible to everyone.</p>
+        <p>Hola, I'm a multilingual early-career marine researcher born in tropical El Salvador, now based in the Atlantic: Portugal. My work sits at the intersection of shark ecology, marine policy, and community well-being — shaped by years of fieldwork across Taiwan, the Azores, and Latin America, and by a conviction that science only matters when it's co-created and shared beyond the room.</p>
+        <p>My most recent project grew out of my research on blue sharks in the Azores: the <strong>Blue Shark Collective</strong>, which I founded. It's an online community advancing cross-sector collaboration and inclusion for blue shark conservation worldwide through capacity-building and photo-identification systems. Our first online cohort is built around an Azores photo-ID dataset. Next stop: Baja California, México.</p>
+        <p>I work in four languages — Spanish, English, Mandarin Chinese, and Portuguese; more than a credential, it is a worldview: that inclusive science requires meeting people where they are, in the language they think in. Whether in the field, on global stages, in workshops and mentorships, my goal is the same — making the ocean accessible to everyone.</p>
       </div>
       <div class="about-aside">
         <div class="aside-block">
@@ -356,9 +373,8 @@ footer{background:var(--navy);padding:26px 80px;display:flex;justify-content:spa
           <div class="aside-item"><span class="aside-item-label">Working globally</span><span class="aside-item-val">EU · LAC · Asia</span></div>
         </div>
         <div class="aside-block">
-          <div class="aside-label">Research focus</div>
+          <div class="aside-label">What I'm interested in</div>
           <div class="aside-item"><span class="aside-item-label">Shark ecology & Conservation</span></div>
-          <div class="aside-item"><span class="aside-item-label">Inclusive Marine Policy</span></div>
           <div class="aside-item"><span class="aside-item-label">Ocean Governance</span></div>
           <div class="aside-item"><span class="aside-item-label">Ocean Education</span></div>
           <div class="aside-item"><span class="aside-item-label">Capacity-building</span></div>
@@ -375,8 +391,8 @@ footer{background:var(--navy);padding:26px 80px;display:flex;justify-content:spa
     <h2 class="section-title">Field science, <strong>capacity</strong> & community</h2>
     <div class="project-subsection">
       <div class="sub-heading">Personal research projects</div>
-      <div class="project-line"><span class="proj-year">Jul 2026 - Ongoing</span><div class="proj-body"><div class="proj-title">Finstitute ONG; Shark Search Foundation</div><div class="proj-desc">Blue Shark Atlas: Machine learning and photo-ID identification without borders</div></div><span class="proj-tag">Independent reseacher, Remote</span></div>
-      <div class="project-line"><span class="proj-year">Feb – Aug 2025</span><div class="proj-body"><div class="proj-title">Image-Based Identification of Blue Sharks in the Mid-Atlantic</div><div class="proj-desc">MSc thesis developing a standardized photo-identification methodology for blue shark monitoring during migration season in the Azores — a cost-effective approach to long-term population tracking.</div></div><span class="proj-tag">Graduate research</span></div>
+      <div class="project-line"><span class="proj-year">Jun 2026 – Ongoing</span><div class="proj-body"><div class="proj-title">Blue Shark Collective</div><div class="proj-desc">Online community advancing cross-sector collaboration and inclusion for blue shark conservation worldwide through capacity-building and photo-identification systems.</div></div><span class="proj-tag">Founder &amp; Project Lead</span></div>
+      <div class="project-line"><span class="proj-year">Feb – Aug 2025</span><div class="proj-body"><div class="proj-title">Image-Based Identification of Blue Sharks in the Mid-Atlantic</div><div class="proj-desc">MSc thesis developing a standardized photo-identification methodology for blue shark monitoring during migration season in the Azores — a cost-effective approach to long-term population tracking. The foundation for the Blue Shark Collective.</div></div><span class="proj-tag">Graduate research</span></div>
       <div class="project-line"><span class="proj-year">Jul - Dec 2021</span><div class="proj-body"><div class="proj-title">Seagrass Meadow Die-off — Dongsha Atoll National Park</div><div class="proj-desc">Independent field expedition investigating seagrass mass mortality under thermal stress and oxygen deprivation at Dongsha Atoll, Taiwan.</div></div><span class="proj-tag">Undergraduate research</span></div>
     </div>
     <div class="project-subsection">
@@ -445,21 +461,70 @@ footer{background:var(--navy);padding:26px 80px;display:flex;justify-content:spa
   <div class="section-inner">
     <span class="section-label">Publications & writing</span>
     <h2 class="section-title">Science <strong>& articles</strong></h2>
-    <div class="pub-featured">
-      <img class="pub-img" src="images/article-elsalvador.png" alt="Diario El Salvador article" onerror="this.style.background='var(--navy-mid)'">
-      <div>
-        <div class="pub-meta">Featured · Newspaper Science</div>
-        <div class="pub-title">Los tiburones azules que protege una salvadoreña</div>
-        <div class="pub-authors">Dueñas, Víctor Hugo · Flores, Atilio · Herrera, A.J.</div>
-        <p class="pub-summary">Interview series for Diario El Salvador's Science section — bringing blue shark research and conservation to a national public audience.</p>
-        <a class="pub-link" href="https://diarioelsalvador.com/los-tiburones-azules-que-protege-una-salvadorena/634661/" target="_blank">Read article →</a>
-      </div>
-    </div>
     <div>
       <div class="pub-line"><span class="pub-yr">2025</span><span class="pub-badge">Thesis</span><span class="pub-line-title">Image-Based Identification of Blue Sharks in the Mid-Atlantic: Evaluating a Standardized Methodology for Long-Term Monitoring<a href="http://hdl.handle.net/10400.3/8908" target="_blank">↗ Repository</a></span></div>
       <div class="pub-line"><span class="pub-yr">2025</span><span class="pub-badge">Article</span><span class="pub-line-title">The One Ocean Science Congress and UNOC — A Central American Perspective · ECOP<a href="https://www.ecopdecade.org/the-one-ocean-science-congress-and-the-united-nations-ocean-conference-a-central-american-perspective/" target="_blank">↗ Read</a></span></div>
       <div class="pub-line"><span class="pub-yr">2025</span><span class="pub-badge muted">Newsletter</span><span class="pub-line-title">Marine Environment and Resources Programme Newsletter — Past, Present, Future · July edition<a href="https://lnkd.in/gyHDiar9" target="_blank">↗ Read</a></span></div>
     </div>
+
+    <!-- Media grid: articles & video -->
+    <div class="media-grid">
+
+      <!-- YouTube: InspiraSTEM -->
+      <div class="media-card">
+        <a href="https://youtu.be/2aYZVsbF15c" target="_blank" rel="noopener">
+          <img class="media-card-img" src="https://img.youtube.com/vi/2aYZVsbF15c/hqdefault.jpg" alt="InspiraSTEM video">
+          <div class="media-card-overlay"></div>
+          <div class="media-card-play">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <div class="media-card-info">
+            <div class="media-card-source">YouTube · InspiraSTEM</div>
+            <div class="media-card-title">InspiraSTEM — Andrea Herrera</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Infobae El Salvador -->
+      <div class="media-card">
+        <a href="https://www.infobae.com/el-salvador/2026/09/18/de-la-playa-maculis-al-extranjero-andrea-herrera-y-su-apuesta-por-la-investigacion-de-tiburones-en-el-salvador/" target="_blank" rel="noopener">
+          <img class="media-card-img" src="images/media-infobae.jpg" alt="Infobae article cover" onerror="this.style.display='none';this.parentElement.querySelector('.media-card-bg').style.display='flex'">
+          <div class="media-card-bg" style="display:none;position:absolute;inset:0;background:var(--navy-mid);align-items:center;justify-content:center;font-family:var(--font-display);font-size:28px;font-weight:600;color:rgba(240,235,226,0.15);letter-spacing:0.02em;">Infobae</div>
+          <div class="media-card-overlay"></div>
+          <div class="media-card-info">
+            <div class="media-card-source">Infobae El Salvador · 2026</div>
+            <div class="media-card-title">De la playa Maculís al extranjero: Andrea Herrera y su apuesta por la investigación de tiburones</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Campus Life podcast -->
+      <div class="media-card">
+        <a href="https://campuslife.sv/2026/09/30/y-si-una-carrera-stem-te-lleva-mas-lejos-de-lo-que-imaginas-episodio-34-de-mas-alla-de-la-u/" target="_blank" rel="noopener">
+          <img class="media-card-img" src="images/media-campuslife.jpg" alt="Campus Life podcast cover" onerror="this.style.display='none';this.parentElement.querySelector('.media-card-bg').style.display='flex'">
+          <div class="media-card-bg" style="display:none;position:absolute;inset:0;background:var(--navy-mid);align-items:center;justify-content:center;font-family:var(--font-display);font-size:22px;font-weight:600;color:rgba(240,235,226,0.15);letter-spacing:0.02em;">Campus Life</div>
+          <div class="media-card-overlay"></div>
+          <div class="media-card-info">
+            <div class="media-card-source">Campus Life · Más Allá de la U Ep. 34</div>
+            <div class="media-card-title">¿Y si una carrera STEM te lleva más lejos de lo que imaginas?</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- TCS Ahora -->
+      <div class="media-card">
+        <a href="https://www.tcsahora.com/mujeres-en-stem-4-salvadorenas-haciendo-ciencia-en-el-mundo/" target="_blank" rel="noopener">
+          <img class="media-card-img" src="images/media-tcsahora.jpg" alt="TCS Ahora article cover" onerror="this.style.display='none';this.parentElement.querySelector('.media-card-bg').style.display='flex'">
+          <div class="media-card-bg" style="display:none;position:absolute;inset:0;background:var(--navy-mid);align-items:center;justify-content:center;font-family:var(--font-display);font-size:24px;font-weight:600;color:rgba(240,235,226,0.15);letter-spacing:0.02em;">TCS Ahora</div>
+          <div class="media-card-overlay"></div>
+          <div class="media-card-info">
+            <div class="media-card-source">TCS Ahora · 2026</div>
+            <div class="media-card-title">Mujeres en STEM: 4 salvadoreñas haciendo ciencia en el mundo</div>
+          </div>
+        </a>
+      </div>
+
+    </div><!-- end media-grid -->
   </div>
 </div>
 
@@ -502,13 +567,6 @@ footer{background:var(--navy);padding:26px 80px;display:flex;justify-content:spa
           <div class="tl-entry"><div class="tl-entry-date">2023 – 2025</div><div><div class="tl-entry-title">M.S. Marine Environment and Resources (MER2030)</div><div class="tl-entry-org">Erasmus Mundus Joint Master's · France · Basque Country · Azores</div><p style="font-size:13px;color:var(--text-mid);font-weight:300;">Honor Awarded Scholarship — Erasmus Mundus. Thesis: Image-Based Identification of Blue Sharks in the Mid-Atlantic.</p></div></div>
           <div class="tl-entry"><div class="tl-entry-date">2015 – 2020</div><div><div class="tl-entry-title">B.S. Marine Biotechnology and Resources</div><div class="tl-entry-org">National Sun Yat-sen University · Taiwan</div><p style="font-size:13px;color:var(--text-mid);font-weight:300;">Prestigious Awarded Scholarship — MOFA (Taiwan Ministry of Foreign Affairs).</p></div></div>
           <div class="tl-entry"><div class="tl-entry-date">2015</div><div><div class="tl-entry-title">Mandarin Language Studies and Culture</div><div class="tl-entry-org">Fu Jen Catholic University · Taiwan</div></div></div>
-        </div>
-        <div class="cv-block" id="cv-languages">
-          <div class="cv-block-head">Languages</div>
-          <div class="lang-row-cv"><span class="lang-name-cv">Spanish</span><span class="lang-level-cv">Native</span><div class="lang-bar-cv"><div class="lang-fill-cv" style="width:100%"></div></div></div>
-          <div class="lang-row-cv"><span class="lang-name-cv">English</span><span class="lang-level-cv">C2 · Bilingual</span><div class="lang-bar-cv"><div class="lang-fill-cv" style="width:96%"></div></div></div>
-          <div class="lang-row-cv"><span class="lang-name-cv">Mandarin Chinese</span><span class="lang-level-cv">C1 · Fluent</span><div class="lang-bar-cv"><div class="lang-fill-cv" style="width:80%"></div></div></div>
-          <div class="lang-row-cv"><span class="lang-name-cv">Portuguese</span><span class="lang-level-cv">B1 · Conversational</span><div class="lang-bar-cv"><div class="lang-fill-cv" style="width:54%"></div></div></div>
         </div>
         <div class="cv-block" id="cv-skills">
           <div class="cv-block-head">Core skills</div>
